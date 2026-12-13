@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#101010"/>
+  <rect x="2" y="2" width="60" height="60" rx="8" fill="none" stroke="#e6382d" stroke-width="2" stroke-opacity="0.7"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="'Barlow Condensed', Impact, Arial Narrow, sans-serif" font-weight="900" font-size="38" letter-spacing="-2" fill="#f4f1eb">
+    <tspan>C</tspan><tspan fill="#e6382d">7</tspan><tspan fill="#d9a64b">.</tspan>
+  </text>
+</svg>

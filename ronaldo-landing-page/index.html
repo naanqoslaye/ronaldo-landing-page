@@ -3,126 +3,507 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A fan-made tribute to Cristiano Ronaldo — the mindset, milestones and moments behind CR7." />
+  <meta name="description" content="A fan-made interactive tribute web experience celebrating Cristiano Ronaldo — the journey, legacy records, mindset, iconic moments, and global fan wall behind CR7." />
+  <meta name="theme-color" content="#101010" />
+  <meta property="og:title" content="CR7 — The Relentless | Interactive Fan Experience" />
+  <meta property="og:description" content="From Madeira to the world. Explore the milestones, mindset, and defining moments behind Cristiano Ronaldo." />
+  <meta property="og:type" content="website" />
   <title>CR7 — The Relentless</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="grain"></div>
-  <header class="topbar">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
     <a class="brand" href="#home" aria-label="CR7 home"><span>CR</span><b>7</b><i>.</i></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="nav">
-      <a href="#story">THE STORY</a>
-      <a href="#legacy">LEGACY</a>
-      <a href="#mindset">MINDSET</a>
-      <a class="nav-cta" href="#moments">EXPLORE CR7 <span>↗</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span class="menu-icon" aria-hidden="true">☰</span>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+      <a href="#story" data-section="story">THE STORY</a>
+      <a href="#legacy" data-section="legacy">LEGACY</a>
+      <a href="#mindset" data-section="mindset">MINDSET</a>
+      <a href="#moments" data-section="moments">MOMENTS</a>
+      <a href="#tribute" data-section="tribute">FAN WALL</a>
+      <a class="nav-cta" href="#tribute">JOIN THE STANDARD <span aria-hidden="true">↗</span></a>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-lines"></div>
+  <aside class="section-rail" aria-label="Section progress">
+    <span class="rail-count" id="rail-count">01 / 06</span>
+    <div class="rail-dots" role="navigation" aria-label="Jump to section">
+      <a href="#home" class="rail-dot is-active" data-rail="home" aria-label="Home"></a>
+      <a href="#story" class="rail-dot" data-rail="story" aria-label="The Journey"></a>
+      <a href="#legacy" class="rail-dot" data-rail="legacy" aria-label="The Legacy"></a>
+      <a href="#mindset" class="rail-dot" data-rail="mindset" aria-label="The Mindset"></a>
+      <a href="#moments" class="rail-dot" data-rail="moments" aria-label="The Moments"></a>
+      <a href="#tribute" class="rail-dot" data-rail="tribute" aria-label="Fan Wall"></a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" id="home" data-index="01">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-stadium.jpg" alt="" loading="eager" fetchpriority="high" />
+      </div>
+      <div class="hero-lines" aria-hidden="true"></div>
+
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> THE OFFICIAL FAN EXPERIENCE</p>
-        <h1>BUILT<br>DIFFERENT<span>.</span></h1>
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> FAN-MADE INTERACTIVE EXPERIENCE</p>
+        <h1 class="hero-title">BUILT<br>DIFFERENT<span>.</span></h1>
         <p class="hero-sub">Talent gets you noticed.<br><strong>Discipline makes you legendary.</strong></p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#story">DISCOVER THE STORY <span>↘</span></a>
-          <a class="text-link" href="#moments">Explore the moments <span>→</span></a>
+          <a class="button button-primary" href="#story">DISCOVER THE STORY <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="#moments">Explore the moments <span aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-footnote"><span>01 / 04</span><span class="foot-line"></span><span>THE STANDARD NEVER STOPS</span></div>
+        <div class="hero-footnote">
+          <span id="hero-index-label">01 / 06</span>
+          <span class="foot-line" aria-hidden="true"></span>
+          <span>THE STANDARD NEVER STOPS</span>
+        </div>
       </div>
-      <div class="hero-visual" aria-label="Stylized football stadium at night">
-        <div class="stadium-glow"></div>
-        <div class="hero-number">7</div>
-        <div class="hero-orbit orbit-one"></div>
-        <div class="hero-orbit orbit-two"></div>
-        <div class="hero-caption"><span>CRISTIANO RONALDO</span><small>THE RELENTLESS</small></div>
-        <div class="hero-tag">SIUUU<span>!</span></div>
+
+      <div class="hero-visual" id="hero-visual" aria-label="Stylized number 7 emblem over nocturnal floodlit stadium">
+        <div class="stadium-glow" aria-hidden="true"></div>
+        <div class="hero-number" aria-hidden="true">7</div>
+        <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+        <button class="hero-tag" id="siuuu-btn" type="button" aria-label="Trigger SIUUU celebration cheer">
+          <span class="siuuu-word">SIUUU<b>!</b></span>
+          <small class="siuuu-count" id="siuuu-count">7,007 CHEERS</small>
+        </button>
+        <div class="hero-caption">
+          <span>CRISTIANO RONALDO</span>
+          <small>THE RELENTLESS</small>
+        </div>
       </div>
-      <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+
+      <a class="scroll-cue" href="#story" aria-label="Scroll down to The Journey">
+        <span class="scroll-line" aria-hidden="true"></span>
+        SCROLL TO EXPLORE
+      </a>
     </section>
 
-    <section class="ticker" aria-label="Career highlights">
+    <!-- INFINITE TICKER -->
+    <section class="ticker" aria-label="Career pillars marquee">
       <div class="ticker-track">
-        <span>WORK ETHIC</span><b>✳</b><span>AMBITION</span><b>✳</b><span>GREATNESS</span><b>✳</b><span>LEGACY</span><b>✳</b>
-        <span>WORK ETHIC</span><b>✳</b><span>AMBITION</span><b>✳</b><span>GREATNESS</span><b>✳</b><span>LEGACY</span><b>✳</b>
+        <div class="ticker-group">
+          <span>WORK ETHIC</span><b aria-hidden="true">✳</b>
+          <span>AMBITION</span><b aria-hidden="true">✳</b>
+          <span>GREATNESS</span><b aria-hidden="true">✳</b>
+          <span>LEGACY</span><b aria-hidden="true">✳</b>
+          <span>5× BALLON D'OR</span><b aria-hidden="true">✳</b>
+          <span>900+ CAREER GOALS</span><b aria-hidden="true">✳</b>
+          <span>DISCIPLINE</span><b aria-hidden="true">✳</b>
+          <span>MADEIRA TO THE WORLD</span><b aria-hidden="true">✳</b>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span>WORK ETHIC</span><b>✳</b>
+          <span>AMBITION</span><b>✳</b>
+          <span>GREATNESS</span><b>✳</b>
+          <span>LEGACY</span><b>✳</b>
+          <span>5× BALLON D'OR</span><b>✳</b>
+          <span>900+ CAREER GOALS</span><b>✳</b>
+          <span>DISCIPLINE</span><b>✳</b>
+          <span>MADEIRA TO THE WORLD</span><b>✳</b>
+        </div>
       </div>
     </section>
 
-    <section class="story section-pad" id="story">
+    <!-- 01: THE JOURNEY -->
+    <section class="story section-pad" id="story" data-index="02">
       <div class="section-kicker">01 — THE JOURNEY</div>
       <div class="story-grid">
-        <div>
+        <div class="story-copy">
           <h2>FROM MADEIRA<br>TO <em>THE WORLD.</em></h2>
-          <p class="body-copy">From a young boy with a dream on the island of Madeira to one of football's most recognised names, Cristiano Ronaldo built his career through relentless work, ambition and belief.</p>
-          <a class="under-link" href="#legacy">TRACE THE LEGACY <span>↗</span></a>
+          <p class="body-copy">From a fearless kid kicking a ball on the hillside streets of Funchal to football's ultimate global standard, Cristiano Ronaldo forged an unmatched career through obsession, evolution, and belief.</p>
+
+          <div class="timeline-controls" role="tablist" aria-label="Career journey timeline">
+            <button class="timeline-pill is-active" type="button" role="tab" aria-selected="true" data-step="madeira">1985 · MADEIRA</button>
+            <button class="timeline-pill" type="button" role="tab" aria-selected="false" data-step="lisbon">2002 · LISBON</button>
+            <button class="timeline-pill" type="button" role="tab" aria-selected="false" data-step="manchester">2003 · MANCHESTER</button>
+            <button class="timeline-pill" type="button" role="tab" aria-selected="false" data-step="madrid">2009 · MADRID</button>
+            <button class="timeline-pill" type="button" role="tab" aria-selected="false" data-step="paris">2016 · PARIS</button>
+            <button class="timeline-pill" type="button" role="tab" aria-selected="false" data-step="turin">2018 · TURIN</button>
+            <button class="timeline-pill" type="button" role="tab" aria-selected="false" data-step="beyond">2023+ · BEYOND</button>
+          </div>
+
+          <div class="timeline-detail" id="timeline-detail" aria-live="polite">
+            <div class="timeline-meta">
+              <span id="tl-year">1985 — 1997</span>
+              <span id="tl-location">FUNCHAL, MADEIRA</span>
+            </div>
+            <h3 id="tl-heading">A Dream Built on Island Concrete</h3>
+            <p id="tl-desc">Born in Santo António, Madeira, Ronaldo spent every spare hour playing for Andorinha and Nacional before leaving home at twelve to chase football in Lisbon.</p>
+          </div>
+
+          <a class="under-link" href="#legacy">TRACE THE LEGACY <span aria-hidden="true">↗</span></a>
         </div>
+
         <div class="story-card">
-          <div class="card-top"><span>THE JOURNEY</span><span>PORTUGAL → WORLD</span></div>
-          <div class="journey-mark">CR<span>7</span></div>
-          <div class="card-bottom"><strong>NEVER<br>SETTLE.</strong><span>Dream bigger.<br>Work harder.</span></div>
+          <img class="story-card-bg" src="assets/madeira-pitch.jpg" alt="Floodlit football pitch overlooking Madeira's coastal cliffs at twilight" loading="lazy" />
+          <div class="story-card-scrim" aria-hidden="true"></div>
+          <div class="card-top">
+            <span id="card-chapter-label">CHAPTER 01 · ORIGIN</span>
+            <span id="card-route">MADEIRA → WORLD</span>
+          </div>
+          <div class="journey-mark" aria-hidden="true">CR<span>7</span></div>
+          <div class="card-bottom">
+            <strong id="card-mantra">NEVER<br>SETTLE.</strong>
+            <span id="card-coords">32.6669° N, 16.9241° W<br>Dream bigger. Work harder.</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="legacy section-pad" id="legacy">
+    <!-- 02: THE LEGACY -->
+    <section class="legacy section-pad" id="legacy" data-index="03">
       <div class="legacy-head">
         <div class="section-kicker">02 — THE LEGACY</div>
         <h2>NUMBERS<br>THAT <em>SPEAK.</em></h2>
-        <p class="body-copy">A career shaped by consistency at the highest level. A few milestones from an extraordinary journey.</p>
+        <p class="body-copy">Two decades of redefining consistency at the summit of world football. Explore headline milestones and compare every chapter of his career.</p>
       </div>
+
       <div class="stats-grid">
-        <article class="stat"><span class="stat-index">01</span><strong>5<span>×</span></strong><h3> BALLON D'OR</h3><p>Recognised among the world's best.</p></article>
-        <article class="stat"><span class="stat-index">02</span><strong>1<span>+</span></strong><h3>THOUSAND APPEARANCES</h3><p>Longevity built through dedication.</p></article>
-        <article class="stat"><span class="stat-index">03</span><strong>20<span>+</span></strong><h3>YEARS AT THE TOP</h3><p>Competing across generations.</p></article>
+        <article class="stat">
+          <span class="stat-index">01</span>
+          <strong class="counter" data-target="5" data-suffix="×">5<span>×</span></strong>
+          <h3>BALLON D'OR</h3>
+          <p>Five-time winner of football's most prestigious individual honour.</p>
+        </article>
+        <article class="stat">
+          <span class="stat-index">02</span>
+          <strong class="counter" data-target="900" data-suffix="+">900<span>+</span></strong>
+          <h3>CAREER GOALS</h3>
+          <p>The first player in football history to surpass 900 official senior goals.</p>
+        </article>
+        <article class="stat">
+          <span class="stat-index">03</span>
+          <strong class="counter" data-target="5" data-suffix="×">5<span>×</span></strong>
+          <h3>CHAMPIONS LEAGUE</h3>
+          <p>All-time leading scorer and assist provider on Europe's biggest nights.</p>
+        </article>
+        <article class="stat">
+          <span class="stat-index">04</span>
+          <strong class="counter" data-target="20" data-suffix="+">20<span>+</span></strong>
+          <h3>YEARS AT THE TOP</h3>
+          <p>Elite output sustained across leagues, nations, and generations.</p>
+        </article>
       </div>
-      <p class="data-note">Milestone figures are illustrative and may change as his career continues. Check current official records for up-to-date totals.</p>
+
+      <!-- INTERACTIVE ERA EXPLORER -->
+      <div class="era-explorer">
+        <div class="era-header">
+          <div>
+            <span class="era-kicker">CAREER RECORD EXPLORER</span>
+            <h3>FILTER BY CHAPTER</h3>
+          </div>
+          <div class="era-tabs" role="tablist" aria-label="Career era records">
+            <button class="era-tab is-active" type="button" role="tab" aria-selected="true" data-era="all">ALL-TIME</button>
+            <button class="era-tab" type="button" role="tab" aria-selected="false" data-era="manchester">MAN UNITED</button>
+            <button class="era-tab" type="button" role="tab" aria-selected="false" data-era="madrid">REAL MADRID</button>
+            <button class="era-tab" type="button" role="tab" aria-selected="false" data-era="juventus">JUVENTUS</button>
+            <button class="era-tab" type="button" role="tab" aria-selected="false" data-era="portugal">PORTUGAL</button>
+            <button class="era-tab" type="button" role="tab" aria-selected="false" data-era="alnassr">AL-NASSR</button>
+          </div>
+        </div>
+
+        <div class="era-panel" id="era-panel" aria-live="polite">
+          <div class="era-info">
+            <div class="era-period" id="era-period">2002 — PRESENT</div>
+            <h4 class="era-title" id="era-title">COMPLETE SENIOR CAREER</h4>
+            <p class="era-summary" id="era-summary">From a dazzling teenage winger in Lisbon to the most prolific goalscorer in official football history — conquering England, Spain, Italy, and international tournaments with Portugal.</p>
+            <div class="era-honors" id="era-honors">
+              <span>5× Ballon d'Or</span>
+              <span>5× UEFA Champions League</span>
+              <span>UEFA Euro 2016</span>
+              <span>30+ Major Trophies</span>
+            </div>
+          </div>
+
+          <div class="era-metrics">
+            <div class="metric-row">
+              <div class="metric-head"><span>OFFICIAL GOALS</span><strong id="era-goals">900+</strong></div>
+              <div class="metric-track"><div class="metric-fill" id="bar-goals" style="width: 100%"></div></div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-head"><span>APPEARANCES</span><strong id="era-apps">1,250+</strong></div>
+              <div class="metric-track"><div class="metric-fill metric-fill-dark" id="bar-apps" style="width: 100%"></div></div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-head"><span>GOALS PER GAME</span><strong id="era-ratio">0.74</strong></div>
+              <div class="metric-track"><div class="metric-fill metric-fill-gold" id="bar-ratio" style="width: 74%"></div></div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-head"><span>MAJOR HONOURS</span><strong id="era-trophies">33+</strong></div>
+              <div class="metric-track"><div class="metric-fill" id="bar-trophies" style="width: 100%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="data-note">Milestone figures are illustrative career highlights and continue to evolve as his career progresses. Check current official records for exact live totals.</p>
     </section>
 
-    <section class="mindset section-pad" id="mindset">
+    <!-- 03: THE MINDSET -->
+    <section class="mindset section-pad" id="mindset" data-index="04">
       <div class="mindset-image">
-        <div class="image-stamp">THE<br>MENTALITY</div>
-        <div class="image-quote">“</div>
+        <img class="mindset-bg" src="assets/mindset-tunnel.jpg" alt="Dark concrete stadium players tunnel opening toward glowing floodlights" loading="lazy" />
+        <div class="mindset-scrim" aria-hidden="true"></div>
+        <div class="image-stamp" id="mindset-stamp">THE<br>MENTALITY</div>
+        <div class="mindset-quote-box" aria-live="polite">
+          <div class="image-quote" aria-hidden="true">“</div>
+          <blockquote id="mindset-quote">Talent without working hard is nothing. Every day is a chance to outwork yesterday's version of yourself.</blockquote>
+          <div class="quote-footer">
+            <span id="mindset-tag">01 · DISCIPLINE PROTOCOL</span>
+            <small id="mindset-ritual">First on the training pitch. Last to leave.</small>
+          </div>
+        </div>
       </div>
+
       <div class="mindset-copy">
         <div class="section-kicker">03 — THE MINDSET</div>
         <h2>SUCCESS IS<br>NO <em>ACCIDENT.</em></h2>
-        <p class="body-copy">The highlight reel is only part of the story. Behind every big moment are the early mornings, the repetition, the recovery and the decision to keep improving.</p>
-        <div class="principles">
-          <div><span>01</span><strong>DISCIPLINE</strong><small>Show up when nobody is watching.</small></div>
-          <div><span>02</span><strong>RESILIENCE</strong><small>Turn setbacks into fuel.</small></div>
-          <div><span>03</span><strong>AMBITION</strong><small>Keep raising the standard.</small></div>
+        <p class="body-copy">The highlight reel is only the final ten percent. Behind every iconic night are the 6 a.m. sessions, precision recovery, obsessive detail, and refusal to accept yesterday's ceiling. Select a pillar to inspect the standard.</p>
+
+        <div class="principles" role="tablist" aria-label="CR7 Mindset Pillars">
+          <button class="principle-btn is-active" type="button" role="tab" aria-selected="true" data-pillar="discipline">
+            <span>01</span>
+            <strong>DISCIPLINE</strong>
+            <small>Show up when nobody is watching.</small>
+          </button>
+          <button class="principle-btn" type="button" role="tab" aria-selected="false" data-pillar="resilience">
+            <span>02</span>
+            <strong>RESILIENCE</strong>
+            <small>Turn doubt and setbacks into fuel.</small>
+          </button>
+          <button class="principle-btn" type="button" role="tab" aria-selected="false" data-pillar="ambition">
+            <span>03</span>
+            <strong>AMBITION</strong>
+            <small>Keep raising the global standard.</small>
+          </button>
+          <button class="principle-btn" type="button" role="tab" aria-selected="false" data-pillar="longevity">
+            <span>04</span>
+            <strong>LONGEVITY</strong>
+            <small>Treat recovery as seriously as training.</small>
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="moments section-pad" id="moments">
+    <!-- 04: THE MOMENTS -->
+    <section class="moments section-pad" id="moments" data-index="05">
       <div class="section-kicker">04 — THE MOMENTS</div>
-      <div class="moments-heading"><h2>MADE FOR<br><em>THE BIG STAGE.</em></h2><p>Every chapter has a moment.<br>Every moment leaves a mark.</p></div>
-      <div class="moments-grid">
-        <article class="moment moment-red"><span>01 / THE BEGINNING</span><strong>MADEIRA<br>ROOTS</strong><small>Where the dream began.</small><b>↗</b></article>
-        <article class="moment moment-dark"><span>02 / THE RISE</span><strong>THE<br>NUMBER 7</strong><small>A shirt that became a symbol.</small><b>↗</b></article>
-        <article class="moment moment-gold"><span>03 / THE NATION</span><strong>PORTUGAL<br>PRIDE</strong><small>Leading on the international stage.</small><b>↗</b></article>
+      <div class="moments-heading">
+        <h2>MADE FOR<br><em>THE BIG STAGE.</em></h2>
+        <div class="moments-heading-right">
+          <p>Every chapter has a defining night.<br>Select any moment to open the dossier.</p>
+          <div class="moment-filters" role="group" aria-label="Filter iconic moments">
+            <button class="filter-chip is-active" type="button" data-filter="all">ALL (6)</button>
+            <button class="filter-chip" type="button" data-filter="origins">ORIGINS</button>
+            <button class="filter-chip" type="button" data-filter="club">CLUB GLORY</button>
+            <button class="filter-chip" type="button" data-filter="country">PORTUGAL</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="moments-grid" id="moments-grid">
+        <button class="moment moment-red" type="button" data-category="origins" data-moment="madeira">
+          <span class="moment-kicker">01 / THE BEGINNING</span>
+          <div class="moment-body">
+            <strong>MADEIRA<br>ROOTS</strong>
+            <small>Funchal · Where an island dream took flight.</small>
+          </div>
+          <span class="moment-meta">1985–2002 · OPEN DOSSIER</span>
+          <b aria-hidden="true">↗</b>
+        </button>
+
+        <button class="moment moment-dark" type="button" data-category="club" data-moment="number7">
+          <span class="moment-kicker">02 / THE RISE</span>
+          <div class="moment-body">
+            <strong>THE<br>NUMBER 7</strong>
+            <small>Manchester · Inheriting a legendary shirt and owning it.</small>
+          </div>
+          <span class="moment-meta">2003–2009 · OPEN DOSSIER</span>
+          <b aria-hidden="true">↗</b>
+        </button>
+
+        <button class="moment moment-gold" type="button" data-category="country" data-moment="portugal">
+          <span class="moment-kicker">03 / THE NATION</span>
+          <div class="moment-body">
+            <strong>PORTUGAL<br>PRIDE</strong>
+            <small>Saint-Denis · Lifting his nation's first major crown.</small>
+          </div>
+          <span class="moment-meta">EURO 2016 · OPEN DOSSIER</span>
+          <b aria-hidden="true">↗</b>
+        </button>
+
+        <button class="moment moment-obsidian" type="button" data-category="club" data-moment="madrid">
+          <span class="moment-kicker">04 / THE DYNASTY</span>
+          <div class="moment-body">
+            <strong>MADRID<br>REIGN</strong>
+            <small>450 goals in 438 appearances &amp; four European crowns.</small>
+          </div>
+          <span class="moment-meta">2009–2018 · OPEN DOSSIER</span>
+          <b aria-hidden="true">↗</b>
+        </button>
+
+        <button class="moment moment-crimson-dark" type="button" data-category="club" data-moment="turin">
+          <span class="moment-kicker">05 / THE FLIGHT</span>
+          <div class="moment-body">
+            <strong>THE TURIN<br>BICYCLE</strong>
+            <small>2.38 metres in the air — a standing ovation from rivals.</small>
+          </div>
+          <span class="moment-meta">APRIL 2018 · OPEN DOSSIER</span>
+          <b aria-hidden="true">↗</b>
+        </button>
+
+        <button class="moment moment-gold-dark" type="button" data-category="country" data-moment="ninehundred">
+          <span class="moment-kicker">06 / THE STANDARD</span>
+          <div class="moment-body">
+            <strong>900 &amp;<br>COUNTING</strong>
+            <small>Lisbon · Breaking football's ultimate scoring barrier.</small>
+          </div>
+          <span class="moment-meta">2024+ · OPEN DOSSIER</span>
+          <b aria-hidden="true">↗</b>
+        </button>
       </div>
     </section>
 
+    <!-- 05: INTERACTIVE FAN TRIBUTE WALL -->
+    <section class="tribute section-pad" id="tribute" data-index="06">
+      <div class="section-kicker">05 — THE FAN STANDARD</div>
+      <div class="tribute-grid">
+        <div class="tribute-compose">
+          <h2>LEAVE YOUR<br><em>MARK.</em></h2>
+          <p class="body-copy">Vote for your favourite CR7 chapter and add your personal tribute or mindset pledge to the community wall. Entries are saved directly in your browser.</p>
+
+          <form class="tribute-form" id="tribute-form" novalidate>
+            <div class="field-group">
+              <label for="fan-era">FAVOURITE ERA</label>
+              <div class="era-radio-grid" id="fan-era" role="radiogroup" aria-label="Select favourite CR7 era">
+                <label class="era-choice">
+                  <input type="radio" name="era" value="Manchester #7" checked />
+                  <span>Manchester #7</span>
+                </label>
+                <label class="era-choice">
+                  <input type="radio" name="era" value="Madrid Dynasty" />
+                  <span>Madrid Dynasty</span>
+                </label>
+                <label class="era-choice">
+                  <input type="radio" name="era" value="Euro 2016 Captain" />
+                  <span>Euro 2016 Captain</span>
+                </label>
+                <label class="era-choice">
+                  <input type="radio" name="era" value="Relentless 900+" />
+                  <span>Relentless 900+</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="fan-name">YOUR NAME OR HANDLE</label>
+                <input id="fan-name" name="name" type="text" maxlength="28" placeholder="e.g. Rafael M." autocomplete="name" />
+              </div>
+              <div class="field-group">
+                <label for="fan-city">CITY / COUNTRY</label>
+                <input id="fan-city" name="city" type="text" maxlength="28" placeholder="e.g. Funchal, PT" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="fan-note">YOUR TRIBUTE OR STANDARD</label>
+                <span class="char-counter" id="char-counter">0 / 140</span>
+              </div>
+              <textarea id="fan-note" name="note" rows="3" maxlength="140" required placeholder="What does the CR7 mentality mean to you?"></textarea>
+              <span class="field-error" id="form-error" role="alert"></span>
+            </div>
+
+            <button class="button button-primary button-full" type="submit">
+              SIGN THE TRIBUTE WALL <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="tribute-board">
+          <div class="poll-box">
+            <div class="poll-head">
+              <span>FAN ERA PULSE</span>
+              <strong id="total-votes-label">0 TRIBUTES</strong>
+            </div>
+            <div class="poll-bars" id="poll-bars"></div>
+          </div>
+
+          <div class="tribute-feed-header">
+            <span>RECENT TRIBUTES</span>
+            <button class="text-reset-btn" id="filter-mine-btn" type="button">SHOW ALL</button>
+          </div>
+          <div class="tribute-feed" id="tribute-feed" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
     <section class="final-cta">
       <p class="eyebrow">THE STANDARD IS YOURS TO SET</p>
       <h2>DON'T WATCH<br>GREATNESS. <em>CHASE IT.</em></h2>
-      <a class="button button-light" href="#home">BACK TO THE TOP <span>↑</span></a>
+      <div class="final-cta-actions">
+        <a class="button button-light" href="#home">BACK TO THE TOP <span aria-hidden="true">↑</span></a>
+        <a class="button button-outline" href="#moments">REPLAY THE MOMENTS <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-    <a class="brand" href="#home"><span>CR</span><b>7</b><i>.</i></a>
-    <p>FAN-MADE TRIBUTE · NOT AFFILIATED WITH CRISTIANO RONALDO</p>
-    <a href="#home">BACK UP ↑</a>
+    <a class="brand" href="#home" aria-label="Back to top"><span>CR</span><b>7</b><i>.</i></a>
+    <div class="footer-meta">
+      <p>FAN-MADE INTERACTIVE TRIBUTE · NOT AFFILIATED WITH CRISTIANO RONALDO</p>
+      <div class="footer-links">
+        <a href="#story">JOURNEY</a>
+        <a href="#legacy">LEGACY</a>
+        <a href="#mindset">MINDSET</a>
+        <a href="#moments">MOMENTS</a>
+        <a href="#tribute">FAN WALL</a>
+      </div>
+    </div>
+    <a class="footer-top" href="#home">BACK UP ↑</a>
   </footer>
+
+  <!-- MOMENT DOSSIER MODAL -->
+  <div class="modal-backdrop" id="moment-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <span class="modal-kicker" id="modal-kicker">01 / THE BEGINNING</span>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Close dossier">✕</button>
+      </div>
+      <div class="modal-content">
+        <p class="modal-location" id="modal-location">FUNCHAL, MADEIRA · 1985–2002</p>
+        <h3 class="modal-title" id="modal-title">MADEIRA ROOTS</h3>
+        <p class="modal-story" id="modal-story"></p>
+
+        <div class="modal-stats" id="modal-stats"></div>
+
+        <blockquote class="modal-quote" id="modal-quote"></blockquote>
+      </div>
+      <div class="modal-nav">
+        <button class="modal-nav-btn" id="modal-prev" type="button">← PREVIOUS CHAPTER</button>
+        <button class="modal-nav-btn" id="modal-next" type="button">NEXT CHAPTER →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
   <script src="script.js"></script>
 </body>
 </html>
